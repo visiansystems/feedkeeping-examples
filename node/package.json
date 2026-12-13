@@ -1,0 +1,10 @@
+{
+  "name": "feedkeeping-node-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "publish": "node publish.mjs",
+    "schedule": "node schedule.mjs"
+  }
+}
