@@ -1,6 +1,6 @@
 <?php
 // php publish.php                 -> text post to LinkedIn and X
-// php publish.php clip.mp4        -> video to TikTok and YouTube
+// php publish.php clip.mp4        -> video to LinkedIn and X
 // Needs PHP 8+ with the curl extension.
 
 $api = getenv('FEEDKEEPING_API_URL') ?: 'https://feedkeeping.com/api';
@@ -16,7 +16,7 @@ if ($file) {
     curl_setopt($ch, CURLOPT_POSTFIELDS, [
         'caption'   => 'Behind the scenes of our new studio',
         'title'     => 'Studio tour',
-        'platforms' => 'tiktok,youtube',
+        'platforms' => 'linkedin,x',
         'media'     => new CURLFile($file),
     ]);
 } else {

@@ -1,5 +1,5 @@
-// go run .                -> text post to LinkedIn, X and Threads
-// go run . clip.mp4       -> video to TikTok, YouTube and Instagram
+// go run .                -> text post to LinkedIn, X and Bluesky
+// go run . clip.mp4       -> video to LinkedIn, X and Bluesky
 // Standard library only.
 package main
 
@@ -66,7 +66,7 @@ func send(body io.Reader, contentType string) (*Post, error) {
 func publishText() (*Post, error) {
 	b, _ := json.Marshal(map[string]any{
 		"caption":   "We just shipped dark mode.",
-		"platforms": []string{"linkedin", "x", "threads"},
+		"platforms": []string{"linkedin", "x", "bluesky"},
 	})
 	return send(bytes.NewReader(b), "application/json")
 }
@@ -76,7 +76,7 @@ func publishVideo(path string) (*Post, error) {
 	w := multipart.NewWriter(&buf)
 	w.WriteField("caption", "Behind the scenes of our new studio")
 	w.WriteField("title", "Studio tour")
-	for _, p := range []string{"tiktok", "youtube", "instagram"} {
+	for _, p := range []string{"linkedin", "x", "bluesky"} {
 		w.WriteField("platforms[]", p)
 	}
 	f, err := os.Open(path)

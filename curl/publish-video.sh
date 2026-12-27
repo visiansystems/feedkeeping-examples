@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload one video and publish it to TikTok, YouTube (Shorts) and Instagram (Reels).
+# Upload one video and publish it to LinkedIn, X and Bluesky.
 # Usage: ./publish-video.sh path/to/clip.mp4 "Caption text"
 set -euo pipefail
 API="${FEEDKEEPING_API_URL:-https://feedkeeping.com/api}"
@@ -12,7 +12,7 @@ curl -sS -X POST "$API/v1/posts" \
   -F "caption=$CAPTION" \
   -F "title=$CAPTION" \
   -F "media[]=@$FILE" \
-  -F "platforms[]=tiktok" \
-  -F "platforms[]=youtube" \
-  -F "platforms[]=instagram"
+  -F "platforms[]=linkedin" \
+  -F "platforms[]=x" \
+  -F "platforms[]=bluesky"
 echo

@@ -10,11 +10,10 @@ curl -sS -X POST "$API/v1/posts" \
   -d '{
     "profile": "default",
     "caption": "Our launch, in 30 seconds",
-    "platforms": ["linkedin", "x", "threads", "facebook"],
+    "platforms": ["linkedin", "x", "bluesky"],
     "options": {
       "x":        { "caption": "Launch day. 30 seconds, no fluff.", "reply_settings": "following" },
-      "linkedin": { "first_comment": "Full write-up: https://example.com/launch" },
-      "facebook": { "facebook_link_url": "https://example.com/launch" }
+      "linkedin": { "first_comment": "Full write-up: https://example.com/launch" }
     }
   }'
 echo

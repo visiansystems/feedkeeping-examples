@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish a text post to LinkedIn, X, Threads and Bluesky in one request.
+# Publish a text post to LinkedIn, X, Bluesky and Mastodon in one request.
 # Needs: FEEDKEEPING_KEY (create one under Agents and API in the dashboard).
 set -euo pipefail
 API="${FEEDKEEPING_API_URL:-https://feedkeeping.com/api}"
@@ -10,6 +10,6 @@ curl -sS -X POST "$API/v1/posts" \
   -d '{
     "profile": "default",
     "caption": "We just shipped dark mode. Your eyes can thank us later.",
-    "platforms": ["linkedin", "x", "threads", "bluesky"]
+    "platforms": ["linkedin", "x", "bluesky", "mastodon"]
   }'
 echo

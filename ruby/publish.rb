@@ -1,5 +1,5 @@
-# ruby publish.rb               -> text post to LinkedIn, X and Threads
-# ruby publish.rb clip.mp4      -> video to TikTok and YouTube
+# ruby publish.rb               -> text post to LinkedIn, X and Bluesky
+# ruby publish.rb clip.mp4      -> video to LinkedIn and X
 # Standard library only (Ruby 2.7+).
 require "net/http"
 require "json"
@@ -15,13 +15,13 @@ if (file = ARGV[0])
   req.set_form([
     ["caption", "Behind the scenes of our new studio"],
     ["title", "Studio tour"],
-    ["platforms[]", "tiktok"],
-    ["platforms[]", "youtube"],
+    ["platforms[]", "linkedin"],
+    ["platforms[]", "x"],
     ["media[]", File.open(file), { filename: File.basename(file), content_type: (File.extname(file).downcase == ".mov" ? "video/quicktime" : "video/mp4") }],
   ], "multipart/form-data")
 else
   req["Content-Type"] = "application/json"
-  req.body = { caption: "We just shipped dark mode.", platforms: %w[linkedin x threads] }.to_json
+  req.body = { caption: "We just shipped dark mode.", platforms: %w[linkedin x bluesky] }.to_json
 end
 
 res = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", read_timeout: 600) { |h| h.request(req) }

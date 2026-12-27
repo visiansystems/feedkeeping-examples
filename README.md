@@ -1,26 +1,26 @@
 # Feedkeeping API examples
 
-Copy-paste examples for the [Feedkeeping](https://feedkeeping.com) social media posting API: publish video, images and text to TikTok, Instagram, YouTube, LinkedIn, X, Threads, Facebook, Bluesky, Discord, Telegram, Slack, Mastodon and Dev.to with **one request**, in curl, Node, Python, PHP, Go and Ruby.
+Copy-paste examples for the [Feedkeeping](https://feedkeeping.com) social media posting API: publish video, images and text to LinkedIn, X, Bluesky, Discord, Telegram, Slack, Mastodon and Dev.to with **one request**, in curl, Node, Python, PHP, Go and Ruby. YouTube works from the Feedkeeping web app only, not through the API. TikTok, Instagram, Facebook and Threads are waiting for the networks' approval, so most accounts can't connect them yet.
 
 ```bash
 curl -X POST https://feedkeeping.com/api/v1/posts \
   -H "Authorization: Bearer $FEEDKEEPING_KEY" \
   -F "caption=New episode is live" \
   -F "media[]=@episode-clip.mp4" \
-  -F "platforms[]=tiktok" -F "platforms[]=youtube" -F "platforms[]=instagram"
+  -F "platforms[]=linkedin" -F "platforms[]=x" -F "platforms[]=bluesky"
 ```
 
-Every network answers in the same shape, so you handle one response instead of thirteen:
+Every network answers in the same shape, so you handle one response instead of eight:
 
 ```json
 {
   "id": "post_3f9c…",
   "status": "partial",
-  "platforms": ["tiktok", "youtube", "instagram"],
+  "platforms": ["linkedin", "x", "bluesky"],
   "results": {
-    "tiktok":    { "ok": true,  "status": "published", "url": "https://www.tiktok.com/@…", "error": null },
-    "youtube":   { "ok": true,  "status": "published", "url": "https://youtube.com/shorts/…", "error": null },
-    "instagram": { "ok": false, "status": "failed",    "url": null, "error": "…the network's own reason…" }
+    "linkedin": { "ok": true,  "status": "published", "url": "https://www.linkedin.com/feed/update/…", "error": null },
+    "x":        { "ok": true,  "status": "published", "url": "https://x.com/…", "error": null },
+    "bluesky":  { "ok": false, "status": "failed",    "url": null, "error": "…the network's own reason…" }
   }
 }
 ```
@@ -39,10 +39,10 @@ export FEEDKEEPING_KEY=fk_live_...
 
 | | File | What it shows |
 |---|---|---|
-| curl | [publish-text.sh](curl/publish-text.sh) | A text post to LinkedIn, X, Threads and Bluesky |
-| | [publish-video.sh](curl/publish-video.sh) | Upload one video to TikTok, YouTube Shorts and Instagram Reels |
+| curl | [publish-text.sh](curl/publish-text.sh) | A text post to LinkedIn, X, Bluesky and Mastodon |
+| | [publish-video.sh](curl/publish-video.sh) | Upload one video to LinkedIn, X and Bluesky |
 | | [carousel.sh](curl/carousel.sh) | Several images as a carousel |
-| | [per-network-options.sh](curl/per-network-options.sh) | Different text and settings per network (X reply settings, LinkedIn first comment, Facebook link preview) |
+| | [per-network-options.sh](curl/per-network-options.sh) | Different text and settings per network (X reply settings, LinkedIn first comment) |
 | | [schedule.sh](curl/schedule.sh) | Schedule for later |
 | | [draft-for-approval.sh](curl/draft-for-approval.sh) | Hold the post until a person approves it |
 | | [status-and-cancel.sh](curl/status-and-cancel.sh) | Read results, list posts, cancel a scheduled post |
@@ -85,12 +85,12 @@ Fields of `POST /v1/posts`:
 
 | Field | |
 |---|---|
-| `platforms` | Required. `tiktok`, `instagram`, `youtube`, `linkedin`, `facebook`, `x`, `threads`, `bluesky`, `discord`, `telegram`, `slack`, `mastodon`, `devto` |
+| `platforms` | Required. `linkedin`, `x`, `bluesky`, `discord`, `telegram`, `slack`, `mastodon`, `devto`. Also accepted, but waiting for the networks' approval, so most accounts can't connect them yet: `tiktok`, `instagram`, `facebook`, `threads`. |
 | `caption` | The text. Required unless media is attached. |
-| `title` | For networks that use one (YouTube, Dev.to). Defaults to the caption. |
+| `title` | For networks that use one (Dev.to). Defaults to the caption. |
 | `profile` | Brand slug, default `default` |
 | `scheduled_at` | ISO 8601, e.g. `2030-01-15T09:00:00Z`. Omit to publish now. |
-| `options` | Per-network settings keyed by network, e.g. `{"youtube": {"privacy_status": "unlisted"}}`. In multipart, send it as a JSON string. Unknown fields are rejected, so typos never pass silently. |
+| `options` | Per-network settings keyed by network, e.g. `{"linkedin": {"first_comment": "Link in the comments"}}`. In multipart, send it as a JSON string. Unknown fields are rejected, so typos never pass silently. |
 | `draft` / `require_approval` | Hold the post for a person to approve in the dashboard; the API answers `202` with an `approval_id`. |
 
 Errors always look like `{"error": {"code": "…", "message": "…"}}`: `400` bad input, `401` bad key, `402` plan limit, `403` the key may not publish, `404` unknown brand, `413` file too large.
@@ -105,7 +105,7 @@ Feedkeeping is also a remote MCP server at `https://feedkeeping.com/mcp`.
 - **Claude Code:** `claude mcp add --transport http feedkeeping https://feedkeeping.com/mcp --header "Authorization: Bearer $FEEDKEEPING_KEY"`
 - **Cursor, VS Code, Cline, Windsurf:** use [mcp/mcp.json](mcp/mcp.json).
 
-Then ask: *"Post this week's episode clip to TikTok and YouTube Shorts on Thursday at 6pm."* If the key needs approval, the post waits in your dashboard until you approve it.
+Then ask: *"Post this week's episode clip to LinkedIn and X on Thursday at 6pm."* If the key needs approval, the post waits in your dashboard until you approve it.
 
 ## More examples
 

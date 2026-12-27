@@ -1,5 +1,5 @@
-"""python publish.py               -> text post to LinkedIn, X and Threads
-python publish.py clip.mp4      -> video to TikTok, YouTube and Instagram"""
+"""python publish.py               -> text post to LinkedIn, X and Bluesky
+python publish.py clip.mp4      -> video to LinkedIn, X and Bluesky"""
 import sys
 
 from feedkeeping import FeedkeepingError, publish, wait_for_post
@@ -8,12 +8,12 @@ try:
     if len(sys.argv) > 1:
         post = publish(
             {"caption": "Behind the scenes of our new studio", "title": "Studio tour",
-             "platforms": ["tiktok", "youtube", "instagram"],
-             "options": {"youtube": {"privacy_status": "public"}}},
+             "platforms": ["linkedin", "x", "bluesky"],
+             "options": {"linkedin": {"first_comment": "More photos: https://example.com/studio"}}},
             files=[sys.argv[1]], wait=False)
         post = wait_for_post(post["id"])
     else:
-        post = publish({"caption": "We just shipped dark mode.", "platforms": ["linkedin", "x", "threads"]})
+        post = publish({"caption": "We just shipped dark mode.", "platforms": ["linkedin", "x", "bluesky"]})
 except FeedkeepingError as e:
     sys.exit(f"Feedkeeping said no: {e}")
 
